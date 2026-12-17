@@ -1,13 +1,14 @@
-"""Self-Incriminating Bug Lines entry (v1 draft).
+"""Self-Incriminating Bug Lines entry.
 
-Bug-report subject line where the reporter is obviously at fault.
+Final bug-report subject: underwater launch, Bluetooth off, screen
+locked, and the reporter's late discovery about waterproofing.
 """
 
 import os
 
 LINE = (
-    "[BUG] App crashes instantly every time I launch it while holding "
-    "my phone underwater in the bathtub with Bluetooth disabled."
+    "BUG: App crashes when launched underwater with Bluetooth off and "
+    "screen locked. Update: my phone isn't waterproof."
 )
 
 LIMIT = 200
