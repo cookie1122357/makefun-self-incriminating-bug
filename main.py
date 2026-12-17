@@ -1,0 +1,32 @@
+"""Self-Incriminating Bug Lines entry (v1 draft).
+
+Bug-report subject line where the reporter is obviously at fault.
+"""
+
+import os
+
+LINE = (
+    "[BUG] App crashes instantly every time I launch it while holding "
+    "my phone underwater in the bathtub with Bluetooth disabled."
+)
+
+LIMIT = 200
+
+
+def check(line):
+    if not line.strip() or "\n" in line or "\r" in line:
+        raise ValueError("entry must be one non-blank line")
+    if len(line) > LIMIT:
+        raise ValueError(f"entry is {len(line)} chars, over {LIMIT}")
+
+
+def main():
+    check(LINE)
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
+        fh.write(LINE)
+
+
+if __name__ == "__main__":
+    main()
